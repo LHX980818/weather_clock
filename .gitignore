@@ -1,0 +1,68 @@
+# Arduino 编译输出
+*.hex
+*.bin
+*.elf
+*.eep
+*.lss
+*.map
+*.sym
+build/
+
+# 备份文件
+*.bak
+*.old
+*.orig
+*~
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE 和编辑器
+.vscode/
+.idea/
+*.sublime-*
+.project
+.cproject
+.settings/
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+
+# Python (如果有辅助脚本)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# 文档生成
+*.pdf
+*.aux
+*.out
+
+# 压缩文件 (通常是发布版本)
+*.zip
+*.tar.gz
+*.rar
+
+# 个人配置 (可能包含敏感信息)
+secrets.h
+private_config.h
+
+# 其他
+.cache/
+*.sketch
+
