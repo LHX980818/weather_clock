@@ -17,7 +17,7 @@
 
 // OTA相关配置（用于cxgf.ino）
 #define app_code "weather_clock"     // OTA项目代码
-#define app_version 1                // 当前固件版本号
+#define app_version 3                // 当前固件版本号
 
 // ===========================================================
 // 全局对象实例化
@@ -183,6 +183,16 @@ void setup() {
         
         // 初始化屏幕显示
         initDisplay();
+        
+        // 立即加载天气和时间数据
+        Serial.println("Loading weather data...");
+        Display_Weather();
+        Display_Time();
+        Serial.println("Initialization complete!");
+        
+        // 设置更新时间戳
+        lastWeatherUpdate = millis();
+        lastTimeUpdate = millis();
     } else {
         // cxgf未连接（可能在AP模式），显示提示信息
         wifiMode = 1;  // AP模式
@@ -225,8 +235,15 @@ void loop() {
         webServer.on(WEB_PATH_ALARM, handleAlarm);
         webServer.on(WEB_PATH_SET_ALARM, setAlarm);
         
-        lastWeatherUpdate = 0;
-        lastTimeUpdate = 0;
+        // 立即更新天气和时间（第一次）
+        Serial.println("Loading weather data...");
+        Display_Weather();
+        Display_Time();
+        Serial.println("Initialization complete!");
+        
+        // 设置更新时间戳
+        lastWeatherUpdate = millis();
+        lastTimeUpdate = millis();
     }
     wasConnected = isConnected;
     

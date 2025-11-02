@@ -7,7 +7,7 @@
 #include <EEPROM.h>
 
 #define open_ota true
-#define basic_ota_url "https://ota.9528.fun/"
+#define basic_ota_url "http://ota.9528.fun/"
 
 // EEPROM地址定义
 #define EEPROM_SIZE 512
